@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doc drift report</title><style>
+body{--dh-bg:#ffffff;--dh-fg:#171717;--dh-card:#f8fafc;--dh-card-fg:#171717;--dh-muted:#64748b;--dh-border:#e2e8f0;--dh-sec:#f1f5f9;--dh-sec-fg:#0f172a;--dh-acc:#e2e8f0;--dh-acc-fg:#0f172a;--dh-pri:#0f766e;--dh-ok-bg:#e6f4f1;--dh-warn-bg:#fef3c7;--dh-warn-fg:#b45309;--dh-err-bg:#fee2e2;--dh-err:#dc2626;--dh-doc-bg:#fef2f2;--dh-code-bg:#f0fdfa}
+@media (prefers-color-scheme:dark){body{--dh-bg:#0f1419;--dh-fg:#e7eef5;--dh-card:#161e27;--dh-card-fg:#e7eef5;--dh-muted:#94a3b8;--dh-border:#263241;--dh-sec:#1e2936;--dh-sec-fg:#e2e8f0;--dh-acc:#283647;--dh-acc-fg:#f8fafc;--dh-pri:#2dd4bf;--dh-ok-bg:#123331;--dh-warn-bg:#382810;--dh-warn-fg:#fbbf24;--dh-err-bg:#3b181d;--dh-err:#f87171;--dh-doc-bg:#2a1418;--dh-code-bg:#102928}}
+html,body{margin:0;padding:0;background:var(--background,var(--dh-bg));color:var(--foreground,var(--dh-fg));font:14.5px/1.5 var(--font-sans,system-ui,-apple-system,sans-serif);overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.pb-kicker{display:block;font-size:.8rem;color:var(--muted-foreground,var(--dh-muted));letter-spacing:.02em;margin-bottom:.15rem}
+h1{font-size:1.35rem;margin:0 0 .7rem;font-weight:700}
+h2{font-size:.92rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground,var(--dh-muted));margin:0 0 .55rem;font-weight:600}
+.pb-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:.55rem;margin-bottom:.85rem}
+.pb-kpi{background:var(--card,var(--dh-card));border:1px solid var(--border,var(--dh-border));border-radius:var(--radius,8px);padding:12px 14px}
+.pb-kpi-hi{border-color:var(--primary,var(--dh-pri))}
+.pb-kpi-alert{border-color:var(--destructive,var(--dh-err))}
+.pb-kpi-n{display:block;font-size:1.38rem;font-weight:700;line-height:1.15}
+.pb-kpi-l{display:block;font-size:.78rem;color:var(--muted-foreground,var(--dh-muted));margin-top:.15rem}
+.pb-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.25rem 0 .35rem}
+.pb-hint{font-size:.78rem;color:var(--muted-foreground,var(--dh-muted));margin:0 0 .85rem}
+.pb-bar button,.pb-bar select{background:var(--secondary,var(--dh-sec));color:var(--secondary-foreground,var(--dh-sec-fg));border:1px solid var(--border,var(--dh-border));border-radius:var(--radius,6px);padding:.3rem .62rem;font:inherit;font-size:.8rem;cursor:pointer}
+.pb-bar button:hover,.pb-bar button[aria-pressed="true"]{background:var(--accent,var(--dh-acc));color:var(--accent-foreground,var(--dh-acc-fg));border-color:var(--primary,var(--dh-pri))}
+.pb-status{font-size:.8rem;color:var(--primary,var(--dh-pri))}
+.pb-sec{margin:1.1rem 0}
+.pb-card{background:var(--card,var(--dh-card));color:var(--card-foreground,var(--dh-card-fg));border:1px solid var(--border,var(--dh-border));border-radius:var(--radius,8px);padding:16px;margin:.6rem 0}
+.pb-card-high{border-inline-start:4px solid var(--destructive,var(--dh-err))}
+.pb-card-med{border-inline-start:4px solid var(--dh-warn-fg)}
+.pb-card-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:.5rem}
+.pb-title{display:flex;align-items:center;gap:.5rem;font-weight:650;font-size:.96rem;cursor:pointer}
+.pb-title input{accent-color:var(--primary,var(--dh-pri))}
+.pb-title code{font-family:var(--font-mono,ui-monospace,monospace);font-size:.92rem}
+.pb-fid{font:600 .76rem/1 var(--font-mono,ui-monospace,monospace);color:var(--muted-foreground,var(--dh-muted));padding:.2rem .45rem;border:1px solid var(--border,var(--dh-border));border-radius:6px}
+.pb-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.45rem 0 .65rem}
+.pb-pill{display:inline-block;padding:.1rem .48rem;border-radius:999px;font-weight:600;font-size:.73rem}
+.pb-bot{background:var(--secondary,var(--dh-sec));color:var(--secondary-foreground,var(--dh-sec-fg))}
+.pb-new{background:var(--primary,var(--dh-pri));color:var(--primary-foreground,#0b1016)}
+.pb-ok{background:var(--secondary,var(--dh-ok-bg));color:var(--primary,var(--dh-pri))}
+.pb-warn{background:var(--dh-warn-bg);background:color-mix(in srgb,var(--dh-warn-fg) 16%,var(--card,var(--dh-card)));color:var(--foreground,var(--dh-fg));border:1px solid color-mix(in srgb,var(--dh-warn-fg) 45%,transparent)}
+.pb-err{background:var(--muted,var(--dh-err-bg));color:var(--destructive,var(--dh-err))}
+.pb-muted{background:var(--muted,var(--dh-sec));color:var(--muted-foreground,var(--dh-muted))}
+.pb-age{font-size:.78rem;color:var(--muted-foreground,var(--dh-muted))}
+.pb-diff{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.55rem}
+.pb-doc,.pb-code{border-radius:var(--radius,6px);padding:10px 12px;border:1px solid var(--border,var(--dh-border))}
+.pb-doc{background:var(--dh-doc-bg);background:color-mix(in srgb,var(--destructive,var(--dh-err)) 11%,var(--card,var(--dh-card)))}
+.pb-code{background:var(--dh-code-bg);background:color-mix(in srgb,var(--primary,var(--dh-pri)) 11%,var(--card,var(--dh-card)))}
+.pb-diff-lbl{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground,var(--dh-muted));margin-bottom:.25rem}
+.pb-doc p,.pb-code p{margin:0;font-size:.87rem}
+.pb-empty{font-size:.88rem;color:var(--muted-foreground,var(--dh-muted));margin:.2rem 0}
+.pb-details{margin:.8rem 0;border:1px solid var(--border,var(--dh-border));border-radius:var(--radius,8px);padding:12px 16px;background:var(--card,var(--dh-card))}
+.pb-details summary{font-weight:600;cursor:pointer;font-size:.88rem}
+.pb-list{margin:.45rem 0 0;padding-left:1.1rem;font-size:.86rem}
+.pb-list li{margin:.35rem 0}
+.pb-list code{font-family:var(--font-mono,ui-monospace,monospace);font-size:.82rem}
+.pb-fallback{width:100%;min-height:4rem;margin:.4rem 0 .8rem;padding:.5rem;border:1px solid var(--border,var(--dh-border));border-radius:var(--radius,6px);background:var(--card,var(--dh-card));color:var(--foreground,var(--dh-fg));font:12px/1.4 var(--font-mono,ui-monospace,monospace);box-sizing:border-box}
+</style></head><body><small class="pb-kicker">DocHound · Thu, 24 Dec 2026</small><h1>Doc drift report</h1><div class="pb-kpis"><div class="pb-kpi pb-kpi-alert"><span class="pb-kpi-n">2</span><span class="pb-kpi-l">New drift</span></div><div class="pb-kpi pb-kpi-hi"><span class="pb-kpi-n">1</span><span class="pb-kpi-l">Still open</span></div><div class="pb-kpi"><span class="pb-kpi-n">1</span><span class="pb-kpi-l">Resolved</span></div><div class="pb-kpi"><span class="pb-kpi-n">18/18</span><span class="pb-kpi-l">Docs checked</span></div></div><div class="pb-bar">
+<button id="f-all" type="button" aria-pressed="true">All</button>
+<button id="f-new" type="button" aria-pressed="false">New only</button>
+<button id="f-high" type="button" aria-pressed="false">High impact</button>
+<select id="delivery-mode" aria-label="Delivery mode for approved fixes">
+<option value="open PR">Delivery: Open PR</option>
+<option value="local commit">Delivery: Local commit</option>
+</select>
+<button id="copy-fix" type="button">Copy selected (0)</button>
+<span id="copy-status" class="pb-status" aria-live="polite"></span></div>
+<p class="pb-hint">Read-only report: tick visible findings you want fixed, pick PR or local commit, copy the approval line, and paste it to DocHound (ticks stay while this view is open).</p>
+<textarea id="copy-fallback" class="pb-fallback" hidden readonly aria-label="Copy approval command manually"></textarea><main><section class="pb-sec"><h2>Open documentation drift</h2><article class="pb-card pb-card-high" data-state="new" data-impact="high"><div class="pb-card-top"><label class="pb-title"><input type="checkbox" class="pb-chk" data-id="2026-12-24-C1"><code>README.md:42</code></label><span class="pb-fid">2026-12-24-C1</span></div><div class="pb-meta"><span class="pb-pill pb-new">New</span><span class="pb-pill pb-err">Wrong runtime / command</span><span class="pb-pill pb-bot">cli-kit</span><span class="pb-age">First seen 2026-12-24 · Commit <code>a4f9c21d</code></span></div><div class="pb-diff"><div class="pb-doc"><span class="pb-diff-lbl">Doc says</span><p>Run `cli-kit serve --port 3000` to start the local dev server.</p></div><div class="pb-code"><span class="pb-diff-lbl">Code / commit says</span><p>src/cli/serve.ts:18 renamed --port to --listen and changed the default port to 8080 in commit a4f9c21d.</p></div></div></article><article class="pb-card pb-card-med" data-state="new" data-impact="medium"><div class="pb-card-top"><label class="pb-title"><input type="checkbox" class="pb-chk" data-id="2026-12-24-W1"><code>docs/authentication.md:67</code></label><span class="pb-fid">2026-12-24-W1</span></div><div class="pb-meta"><span class="pb-pill pb-new">New</span><span class="pb-pill pb-warn">Broken link / stale status</span><span class="pb-pill pb-bot">web-app</span><span class="pb-age">First seen 2026-12-24 · Commit <code>7b2e190c</code></span></div><div class="pb-diff"><div class="pb-doc"><span class="pb-diff-lbl">Doc says</span><p>Session middleware lives in `src/auth/legacy-session.ts` (PR #118 is open, not merged).</p></div><div class="pb-code"><span class="pb-diff-lbl">Code / commit says</span><p>PR #118 merged in commit 7b2e190c and deleted src/auth/legacy-session.ts; stateless auth now lives in src/auth/session.ts.</p></div></div></article><article class="pb-card " data-state="open" data-impact="minor"><div class="pb-card-top"><label class="pb-title"><input type="checkbox" class="pb-chk" data-id="2026-12-18-C1"><code>docs/configuration.md:19</code></label><span class="pb-fid">2026-12-18-C1</span></div><div class="pb-meta"><span class="pb-pill pb-muted">Still open</span><span class="pb-pill pb-muted">Minor wording</span><span class="pb-pill pb-bot">cli-kit</span><span class="pb-age">First seen 2026-12-18 · Commit <code>52c8a10f</code></span></div><div class="pb-diff"><div class="pb-doc"><span class="pb-diff-lbl">Doc says</span><p>timeout_ms is optional and has no default value.</p></div><div class="pb-code"><span class="pb-diff-lbl">Code / commit says</span><p>src/config/schema.ts:31 sets a default timeout_ms of 15000 ms.</p></div></div></article></section><section class="pb-sec"><h2>Resolved since last audit (1)</h2><ul class="pb-list"><li><span class="pb-pill pb-ok">Resolved</span> <span class="pb-pill pb-bot">cli-kit</span> <code>docs/quickstart.md:12</code> <span class="pb-fid">2026-12-20-C2</span> — Updated quickstart requirement to Node.js &gt;=20 to match package.json engines. (<code>91c0d44e</code>)</li></ul></section><details class="pb-details"><summary>Coverage &amp; verification notes (2)</summary><ul class="pb-list"><li>cli-kit (main @ a4f9c21d): 10 of 10 docs checked · 34 links &amp; 12 anchors scanned · 1 mechanical candidate · excluded: CHANGELOG.md</li><li>web-app (main @ 7b2e190c): 8 of 8 docs checked · 29 links &amp; 9 anchors scanned · 1 mechanical candidate · excluded: CHANGELOG.md</li></ul></details></main><script>
+const cards=[...document.querySelectorAll("article.pb-card")],boxes=[...document.querySelectorAll(".pb-chk")];
+const copyBtn=document.getElementById("copy-fix"),modeSel=document.getElementById("delivery-mode");
+let mode="all";
+function visibleSelected(){
+  return boxes.filter(b=>{const c=b.closest("article.pb-card");return b.checked&&c&&!c.hidden}).map(b=>b.dataset.id);
+}
+function updateCount(){
+  const n=visibleSelected().length;
+  copyBtn.textContent="Copy selected ("+n+")";
+}
+function applyFilter(){
+  cards.forEach(c=>{
+    const show=mode==="all"||(mode==="new"&&c.dataset.state==="new")||(mode==="high"&&c.dataset.impact==="high");
+    c.hidden=!show;
+  });
+  for(const [id,m] of [["f-all","all"],["f-new","new"],["f-high","high"]]){
+    document.getElementById(id).setAttribute("aria-pressed",String(mode===m));
+  }
+  updateCount();
+}
+boxes.forEach(b=>{b.onchange=updateCount});
+for(const [id,m] of [["f-all","all"],["f-new","new"],["f-high","high"]]){
+  document.getElementById(id).onclick=()=>{mode=m;applyFilter()};
+}
+async function copyText(text,label){
+  const st=document.getElementById("copy-status"),fb=document.getElementById("copy-fallback");
+  fb.hidden=true;
+  try{await navigator.clipboard.writeText(text);st.textContent=label;return true}catch{}
+  fb.value=text;fb.hidden=false;fb.focus();fb.select();
+  let ok=false;try{ok=Boolean(document.execCommand("copy"))}catch{}
+  if(ok){fb.hidden=true;st.textContent=label;return true}
+  st.textContent="Select and copy the command from the box below.";return false;
+}
+copyBtn.onclick=()=>{
+  const ids=visibleSelected();
+  if(!ids.length){document.getElementById("copy-status").textContent="Select visible findings first.";return}
+  const delivery=modeSel.value;
+  copyText("Approve DocHound fixes ("+delivery+"): "+ids.join(", "),"Copied "+ids.length+" finding ID(s) ("+delivery+") — paste to DocHound to approve.");
+};
+applyFilter();</script></body></html>
