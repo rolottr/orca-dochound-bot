@@ -6,7 +6,7 @@ A shareable [Orca](https://github.com/stablyai/orca) bot package for **DocHound*
 
 On demand or on schedule (Tue/Thu/Sun at 10:00), **DocHound** audits your repositories, catches broken links, broken heading anchors, deleted code-path references, stale PR status claims, and outdated commands/defaults, tracks **NEW / RESOLVED / STILL OPEN** findings across runs with a 30-day rotating coverage ledger, and renders a **human-first, Orca-theme-aware inline HTML report (`::orca-visual`)**. Nothing is ever edited or committed until you explicitly approve specific finding IDs.
 
-> **Orca Share Link:** *(Pending — link will be added here once published via Orca Settings → Share.)*
+> **Orca Share Link:** https://share.orca.dev/bots/share/c90850636d104159b7e882307131be1c
 
 ## What is included
 
@@ -62,7 +62,11 @@ Every skill in `skills/*/SKILL.md` is self-contained and works immediately via a
 
 ### Option 1: Install via Orca Share Link
 
-Once the Orca Cloud share link is published above, open Orca → **+** → **New bot** → **From a link…** and paste the share link.
+Open Orca → **+** → **New bot** → **From a link…** and paste:
+
+```text
+https://share.orca.dev/bots/share/c90850636d104159b7e882307131be1c
+```
 
 ### Option 2: Import from a local clone
 
