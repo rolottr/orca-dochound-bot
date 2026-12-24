@@ -104,7 +104,7 @@ All scripts use Python 3.9+ standard library only (zero third-party pip packages
 
 ## Validation & Tests
 
-Run the package validator, built-in negative self-tests, and companion toolkit unit tests locally (also enforced in GitHub Actions CI across Linux Python 3.9/3.12, macOS, Windows, and `gitleaks`):
+Run the package validator, built-in negative self-tests, and companion toolkit unit tests locally (also enforced in GitHub Actions CI across Linux Python 3.9/3.12, Windows, `gitleaks`, plus on-demand macOS via `workflow_dispatch`):
 
 ```sh
 python3 scripts/validate_bot.py
